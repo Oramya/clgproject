@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bheema Institute - JNTUA Results Portal</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f5f5;
+}
+
+/* HEADER */
+.top-header{
+    background: linear-gradient(to right,#c6d9ff,#e6f0ff);
+    padding:15px;
+    display:flex;
+    align-items:center;
+}
+
+.top-header img{
+    width:85px;
+    margin-right:15px;
+}
+
+.top-header h1{
+    margin:0;
+    font-size:28px;
+    color:#333;
+}
+
+/* SUB HEADER */
+.sub-header{
+    background:#7fb3ff;
+    text-align:center;
+    padding:10px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* SEARCH SECTION */
+.search-section{
+    text-align:center;
+    margin:25px;
+}
+
+.search-section input{
+    padding:8px;
+    width:250px;
+}
+
+.search-section button{
+    padding:8px 15px;
+    background:#004d99;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.search-section button:hover{
+    background:#003366;
+}
+
+/* RESULT AREA */
+#resultArea{
+    width:90%;
+    margin:auto;
+    display:none;
+}
+
+/* DETAILS TABLE */
+.details-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+}
+
+.details-table td{
+    border:1px solid #999;
+    padding:8px;
+}
+
+/* MARKS TABLE */
+.marks-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+    background:#fff;
+}
+
+.marks-table th, .marks-table td{
+    border:1px solid #000;
+    padding:6px;
+    text-align:center;
+}
+
+.marks-table th{
+    background:#90ee90;
+}
+
+.pass{
+    color:green;
+    font-weight:bold;
+}
+
+.fail{
+    color:red;
+    font-weight:bold;
+}
+
+.attendance-btn{
+    float:right;
+    margin-top:10px;
+    padding:8px 15px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.attendance-btn:hover{
+    background:darkgreen;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-header">
+<img src="https://upload.wikimedia.org/wikipedia/en/0/02/JNTUA_logo.png">
+<h1>JNTUA RESULTS PORTAL</h1>
+</div>
+
+<div class="sub-header">
+BHEEMA INSTITUTE OF TECHNOLOGY AND SCIENCE  
+<br>
+III B.TECH I SEMESTER (R23) REGULAR EXAMINATION RESULTS
+</div>
+
+<div class="search-section">
+Hall Ticket No :
+<input type="text" id="hallticket" placeholder="Enter Hall Ticket Number">
+<button onclick="showResult()">Submit</button>
+<p><a href="course material.html"> course Material</a></p>
+</div>
+
+<div id="resultArea">
+
+<h3 style="text-align:center;">MARKS MEMO</h3>
+
+<table class="details-table">
+<tr><td><b>Hall Ticket No</b></td><td id="htno"></td></tr>
+<tr><td><b>Student Name</b></td><td id="sname"></td></tr>
+<tr><td><b>Branch</b></td><td id="branch"></td></tr>
+<tr><td><b>Regulation</b></td><td>R23</td></tr>
+<tr><td><b>Year/Semester</b></td><td>III B.Tech I Semester</td></tr>
+</table>
+
+<table class="marks-table">
+<tr>
+<th>Code</th>
+<th>Subject Title</th>
+<th>Internal</th>
+<th>External</th>
+<th>Total</th>
+<th>Result</th>
+<th>Credits</th>
+</tr>
+<tbody id="marksBody"></tbody>
+</table>
+
+
+
+</div>
+
+<script>
+
+const students = {
+
+"232K1A0501":{name:"Ramya Shri",branch:"CSE"},
+"232K1A0502":{name:"Suresh Kumar",branch:"EEE"},
+"232K1A0503":{name:"Lakshmi Priya",branch:"MECHANICAL"},
+"232K1A0504":{name:"Ravi Teja",branch:"CIVIL"},
+"232K1A0505":{name:"Divya Reddy",branch:"CSE"},
+"232K1A0506":{name:"Prakash",branch:"EEE"},
+"232K1A0507":{name:"Nandini",branch:"MECHANICAL"},
+"232K1A0508":{name:"Kiran Kumar",branch:"CIVIL"},
+"232K1A0509":{name:"Sravani",branch:"CSE"},
+"232K1A0510":{name:"Mahesh",branch:"EEE"}
+
+};
+
+function showResult(){
+
+let ht=document.getElementById("hallticket").value.toUpperCase();
+
+if(students[ht]){
+
+document.getElementById("resultArea").style.display="block";
+document.getElementById("htno").innerHTML=ht;
+document.getElementById("sname").innerHTML=students[ht].name;
+document.getElementById("branch").innerHTML=students[ht].branch;
+
+let subjects=[
+["R23101","Computer Networks"],
+["R23102","Database Management Systems"],
+["R23103","Machine Learning"],
+["R23104","Operating Systems"],
+["R23105","Software Engineering"]
+];
+
+let rows="";
+
+subjects.forEach(sub=>{
+
+let internal=Math.floor(Math.random()*10)+15;
+let external=Math.floor(Math.random()*30)+35;
+let total=internal+external;
+let result= total>=40 ? "PASS" : "FAIL";
+let credit=4;
+
+rows+=`
+<tr>
+<td>${sub[0]}</td>
+<td>${sub[1]}</td>
+<td>${internal}</td>
+<td>${external}</td>
+<td>${total}</td>
+<td class="${result=='PASS'?'pass':'fail'}">${result}</td>
+<td>${credit}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("marksBody").innerHTML=rows;
+
+}
+else{
+alert("Invalid Hall Ticket Number");
+}
+
+}
+
+function viewAttendance(){
+alert("Attendance Portal Will Open Here");
+}
+
+</script>
+
+</body>
+</html>

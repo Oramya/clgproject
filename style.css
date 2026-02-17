@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bheema Institute of Technology and Sciences</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        header {
+            background: #0d6efd;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        select {
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .nav {
+            margin-bottom: 15px;
+        }
+
+        .nav button {
+            padding: 10px 20px;
+            border: none;
+            background: #0d6efd;
+            color: white;
+            margin-right: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bheema Institute of Technology and Sciences</h2>
+        <p>3rd Year CSE – Student Information System</p>
+    </header>
+
+    <div class="container">
+
+        <label><b>Select Student:</b></label>
+        <select id="studentSelect">
+            <option value="">-- Select Student --</option>
+        </select>
+
+        <div class="nav">
+            <button onclick="showProfile()">View Profile</button>
+            <button onclick="showAcademic()">Academic Details</button>
+            <p><a href="view time table.html">view time table</a></p>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="profile" class="section">
+            <h3>Student Profile</h3>
+            <p><b>Name:</b> <span id="p_name"></span></p>
+            <p><b>Roll No:</b> <span id="p_roll"></span></p>
+            <p><b>Branch:</b> <span id="p_branch"></span></p>
+            <p><b>Year:</b> <span id="p_year"></span></p>
+            <p><b>Email:</b> <span id="p_email"></span></p>
+        </div>
+
+        <!-- ACADEMIC -->
+        <div id="academic" class="section">
+            <h3>Academic Details</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Semester</th>
+                        <th>Subject</th>
+                        <th>Credits</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="marks"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // ---------------- STUDENT DATA ----------------
+        const students = [
+            {
+                name: "Ramya",
+                roll: "21CSE001",
+                branch: "CSE",
+                year: "3rd Year",
+                email: "ramya@bits.edu",
+                academics: [
+                    { sem: "V", sub: "ML", cr: 4, gr: "A" },
+                    { sem: "V", sub: "CNS", cr: 4, gr: "A+" },
+                    { sem: "V", sub: "CC", cr: 3, gr: "B+" }
+                ]
+            },
+            {
+                name: "Suresh",
+                roll: "21CSE002",
+                branch: "CSE",
+                year: "3rd Year",
+                email: "suresh@bits.edu",
+                academics: [
+                    { sem: "V", sub: "ML", cr: 4, gr: "B+" },
+                    { sem: "V", sub: "CNS", cr: 4, gr: "A" },
+                    { sem: "V", sub: "SPM", cr: 3, gr: "A" }
+                ]
+            }
+            // 👉 Add up to 40 students here
+        ];
+
+        // Populate dropdown
+        const select = document.getElementById("studentSelect");
+        students.forEach((student, index) => {
+            const option = document.createElement("option");
+            option.value = index;
+            option.textContent = student.name + " (" + student.roll + ")";
+            select.appendChild(option);
+        });
+
+        let currentStudent = null;
+
+        // Handle selection
+        select.addEventListener("change", function () {
+            if (this.value === "") {
+                currentStudent = null;
+                return;
+            }
+            currentStudent = students[parseInt(this.value)];
+            fillProfile();
+            fillAcademic();
+            showProfile();
+        });
+
+        function fillProfile() {
+            if (!currentStudent) return;
+            document.getElementById("p_name").innerText = currentStudent.name;
+            document.getElementById("p_roll").innerText = currentStudent.roll;
+            document.getElementById("p_branch").innerText = currentStudent.branch;
+            document.getElementById("p_year").innerText = currentStudent.year;
+            document.getElementById("p_email").innerText = currentStudent.email;
+        }
+
+        function fillAcademic() {
+            if (!currentStudent) return;
+            const tbody = document.getElementById("marks");
+            tbody.innerHTML = "";
+            currentStudent.academics.forEach(a => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+            <td>${a.sem}</td>
+            <td>${a.sub}</td>
+            <td>${a.cr}</td>
+            <td>${a.gr}</td>
+        `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function showProfile() {
+            document.getElementById("profile").style.display = "block";
+            document.getElementById("academic").style.display = "none";
+        }
+
+        function showAcademic() {
+            document.getElementById("profile").style.display = "none";
+            document.getElementById("academic").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
