@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bheema Institute Time Table</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 15px;
+            border-bottom: 3px solid black;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .header h3 {
+            margin: 5px 0;
+        }
+
+        .info {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 95%;
+            display: none;
+            background: white;
+        }
+
+        th,
+        td {
+            border: 1.5px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #d9d9d9;
+        }
+
+        .break {
+            background-color: #ffe699;
+            font-weight: bold;
+        }
+
+        .lunch {
+            background-color: #f4b084;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 18px;
+            margin: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .view-btn {
+            background-color: #2e75b6;
+            color: white;
+        }
+
+        .attendance-btn {
+            background-color: #548235;
+            color: white;
+            float: right;
+            margin-right: 50px;
+            display: none;
+        }
+    </style>
+
+    <script>
+        function showTable() {
+            document.getElementById("timetable").style.display = "table";
+            document.getElementById("attendanceBtn").style.display = "inline-block";
+        }
+
+        function viewAttendance() {
+            alert("Attendance Page Will Open Here!");
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>BHEEMA INSTITUTE OF TECHNOLOGY AND SCIENCE</h2>
+        <h3>III Year B.Tech CSE - Time Table</h3>
+        <div class="info">
+            Regulation: R23 | Academic Year: 2025-26
+        </div>
+    </div>
+
+    <button class="view-btn" onclick="showTable()">View Class Timetable</button>
+
+    <table id="timetable">
+
+        <tr>
+            <th>Day</th>
+            <th>1</th>
+            <th>2</th>
+            <th>3</th>
+            <th class="break">Break</th>
+            <th>4</th>
+            <th>5</th>
+            <th class="lunch">Lunch</th>
+            <th>6</th>
+            <th>7</th>
+        </tr>
+
+        <tr>
+            <td>Monday</td>
+            <td>OS</td>
+            <td>CNS LAB</td>
+            <td>CNS LAB</td>
+            <td class="break">BREAK</td>
+            <td>CNS LAB</td>
+            <td>ML</td>
+            <td class="lunch">LUNCH</td>
+            <td>DBMS</td>
+            <td>AI</td>
+        </tr>
+
+        <tr>
+            <td>Tuesday</td>
+            <td>DBMS</td>
+            <td>OS</td>
+            <td>SE</td>
+            <td class="break">BREAK</td>
+            <td>AI</td>
+            <td>ML</td>
+            <td class="lunch">LUNCH</td>
+            <td>ML LAB</td>
+            <td>ML LAB</td>
+        </tr>
+
+        <tr>
+            <td>Wednesday</td>
+            <td>SE</td>
+            <td>DBMS</td>
+            <td>ML</td>
+            <td class="break">BREAK</td>
+            <td>AI</td>
+            <td>OS</td>
+            <td class="lunch">LUNCH</td>
+            <td>CNS</td>
+            <td>Library</td>
+        </tr>
+
+        <tr>
+            <td>Thursday</td>
+            <td>AI</td>
+            <td>SE</td>
+            <td>OS</td>
+            <td class="break">BREAK</td>
+            <td>ML</td>
+            <td>DBMS</td>
+            <td class="lunch">LUNCH</td>
+            <td>CNS</td>
+            <td>Sports</td>
+        </tr>
+
+        <tr>
+            <td>Friday</td>
+            <td>ML</td>
+            <td>SE</td>
+            <td>OS</td>
+            <td class="break">BREAK</td>
+            <td>DBMS</td>
+            <td>AI</td>
+            <td class="lunch">LUNCH</td>
+            <td>Library</td>
+            <td>CNS</td>
+        </tr>
+
+        <tr>
+            <td>Saturday</td>
+            <td>OS</td>
+            <td>DBMS</td>
+            <td>SS LAB</td>
+            <td class="break">BREAK</td>
+            <td>SS LAB</td>
+            <td>ML</td>
+            <td class="lunch">LUNCH</td>
+            <td>AI</td>
+            <td>SE</td>
+        </tr>
+
+    </table>
+
+    <button id="attendanceBtn" class="attendance-btn" onclick="viewAttendance()">View Attendance</button>
+    <p><a href="view Attendance.html">view attendance</a></p>
+
+</body>
+
+</html>

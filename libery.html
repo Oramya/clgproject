@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Library Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #eef2f7;
+        }
+
+        header {
+            background: #1a237e;
+            color: white;
+            padding: 15px 30px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px 30px;
+        }
+
+        .filters {
+            margin-bottom: 20px;
+        }
+
+        input,
+        select {
+            padding: 8px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #1a237e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f5f5f5;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .available {
+            background: green;
+        }
+
+        .unavailable {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Library Management System - All Branches</header>
+
+    <div class="container">
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search Book">
+            <p><a href="event registration.html">EVENT</a></p>
+
+            <select id="branchFilter">
+                <option value="all">All Branches</option>
+                <option>CSE</option>
+                <option>CSE-AIML</option>
+                <option>CSE-DS</option>
+                <option>ECE</option>
+                <option>EEE</option>
+                <option>MECH</option>
+                <option>CIVIL</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+            </select>
+
+            <button onclick="filterBooks()">Search</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Book ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Branch</th>
+                    <th>Total</th>
+                    <th>Available</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="bookTable"></tbody>
+        </table>
+
+    </div>
+
+    <script>
+
+        let books = [
+
+            /* CSE */
+            { id: "CSE101", title: "Data Structures", author: "Mark Weiss", branch: "CSE", total: 10, available: 8 },
+            { id: "CSE102", title: "Operating Systems", author: "Galvin", branch: "CSE", total: 7, available: 0 },
+            { id: "CSE103", title: "Computer Networks", author: "Tanenbaum", branch: "CSE", total: 9, available: 5 },
+            { id: "CSE104", title: "DBMS", author: "Korth", branch: "CSE", total: 6, available: 6 },
+
+            /* AIML */
+            { id: "AIML201", title: "Machine Learning", author: "Tom Mitchell", branch: "CSE-AIML", total: 8, available: 4 },
+            { id: "AIML202", title: "Deep Learning", author: "Ian Goodfellow", branch: "CSE-AIML", total: 5, available: 0 },
+            { id: "AIML203", title: "Artificial Intelligence", author: "Russell", branch: "CSE-AIML", total: 6, available: 3 },
+
+            /* CSE-DS */
+            { id: "DS301", title: "Big Data Analytics", author: "Seema Acharya", branch: "CSE-DS", total: 7, available: 7 },
+            { id: "DS302", title: "Data Mining", author: "Han Kamber", branch: "CSE-DS", total: 5, available: 2 },
+
+            /* ECE */
+            { id: "ECE101", title: "Digital Electronics", author: "Morris Mano", branch: "ECE", total: 10, available: 9 },
+            { id: "ECE102", title: "Signals and Systems", author: "Oppenheim", branch: "ECE", total: 8, available: 0 },
+
+            /* EEE */
+            { id: "EEE101", title: "Electrical Machines", author: "Bimbhra", branch: "EEE", total: 7, available: 3 },
+            { id: "EEE102", title: "Power Systems", author: "Nagrath", branch: "EEE", total: 6, available: 6 },
+
+            /* MECH */
+            { id: "ME101", title: "Thermodynamics", author: "P.K. Nag", branch: "MECH", total: 9, available: 1 },
+            { id: "ME102", title: "Fluid Mechanics", author: "Fox McDonald", branch: "MECH", total: 5, available: 5 },
+
+            /* CIVIL */
+            { id: "CIV101", title: "Structural Engineering", author: "Hibbeler", branch: "CIVIL", total: 8, available: 4 },
+            { id: "CIV102", title: "Geotechnical Engineering", author: "K.R. Arora", branch: "CIVIL", total: 6, available: 0 }
+        ];
+
+        function displayBooks(bookList) {
+            let table = document.getElementById("bookTable");
+            table.innerHTML = "";
+
+            bookList.forEach(book => {
+                let status = book.available > 0 ? "Available" : "Unavailable";
+                let badgeClass = book.available > 0 ? "available" : "unavailable";
+
+                table.innerHTML += `
+<tr>
+<td>${book.id}</td>
+<td>${book.title}</td>
+<td>${book.author}</td>
+<td>${book.branch}</td>
+<td>${book.total}</td>
+<td>${book.available}</td>
+<td><span class="badge ${badgeClass}">${status}</span></td>
+</tr>
+`;
+            });
+        }
+
+        function filterBooks() {
+
+            let search = document.getElementById("searchInput").value.toLowerCase();
+            let branch = document.getElementById("branchFilter").value;
+            let statusFilter = document.getElementById("statusFilter").value;
+
+            let filtered = books.filter(book => {
+
+                let status = book.available > 0 ? "Available" : "Unavailable";
+
+                return (
+                    (book.title.toLowerCase().includes(search) ||
+                        book.author.toLowerCase().includes(search) ||
+                        book.id.toLowerCase().includes(search)) &&
+                    (branch === "all" || book.branch === branch) &&
+                    (statusFilter === "all" || status === statusFilter)
+                );
+
+            });
+
+            displayBooks(filtered);
+        }
+
+        displayBooks(books);
+
+    </script>
+
+</body>
+
+</html>

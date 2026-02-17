@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Attendance Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .report-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .edit-btn {
+            background: #007bff;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .view-btn {
+            background: #6f42c1;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        .search-box {
+            padding: 6px;
+            width: 220px;
+        }
+
+        .present {
+            color: green;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Attendance List</h2>
+
+        <div class="top-bar">
+            <div>
+                <button class="report-btn" onclick="generateReport()">Report</button>
+                <button class="add-btn" onclick="addStudent()">Add</button>
+
+            </div>
+
+            <div>
+                Search:
+                <input type="text" id="searchInput" class="search-box" placeholder="Search by Student Name"
+                    onkeyup="searchStudent()">
+            </div>
+            <p><a href="view exam results.html"> results</a></p>
+        </div>
+
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Course</th>
+                    <th>Attendance</th>
+                    <th>Date</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+    </div>
+
+    <script>
+
+        let students = [
+            { roll: "232K1A0501", name: "Ramya", course: "CSE" },
+            { roll: "232K1A0502", name: "Saru", course: "CSE ML" },
+            { roll: "232K1A0503", name: "Lucky", course: "EEE" },
+            { roll: "232K1A0504", name: "Divi", course: "CIVIL" },
+            { roll: "232K1A0505", name: "Nani", course: "MECHANICAL" },
+            { roll: "232K1A0506", name: "Prakash", course: "CSE" },
+            { roll: "232K1A0507", name: "Veeresh", course: "EEE" },
+            { roll: "232K1A0508", name: "Anjali", course: "CSE ML" },
+            { roll: "232K1A0509", name: "Kiran", course: "CIVIL" },
+            { roll: "232K1A0510", name: "Meghana", course: "CSE" },
+            { roll: "232K1A0511", name: "Rahul", course: "MECHANICAL" },
+            { roll: "232K1A0512", name: "Pooja", course: "EEE" },
+            { roll: "232K1A0513", name: "Sandeep", course: "CSE" },
+            { roll: "232K1A0514", name: "Lavanya", course: "CSE ML" },
+            { roll: "232K1A0515", name: "Arjun", course: "CIVIL" },
+            { roll: "232K1A0516", name: "Swathi", course: "EEE" },
+            { roll: "232K1A0517", name: "Manoj", course: "MECHANICAL" },
+            { roll: "232K1A0518", name: "Keerthi", course: "CSE" },
+            { roll: "232K1A0519", name: "Varun", course: "CSE ML" },
+            { roll: "232K1A0520", name: "Sneha", course: "CIVIL" },
+            { roll: "232K1A0521", name: "Ramesh", course: "EEE" },
+            { roll: "232K1A0522", name: "Deepika", course: "CSE" },
+            { roll: "232K1A0523", name: "Charan", course: "MECHANICAL" },
+            { roll: "232K1A0524", name: "Priya", course: "CSE ML" },
+            { roll: "232K1A0525", name: "Teja", course: "CIVIL" },
+            { roll: "232K1A0526", name: "Bhavani", course: "EEE" },
+            { roll: "232K1A0527", name: "Ajay", course: "CSE" },
+            { roll: "232K1A0528", name: "Harika", course: "MECHANICAL" },
+            { roll: "232K1A0529", name: "Vijay", course: "CSE ML" },
+            { roll: "232K1A0530", name: "Niharika", course: "CIVIL" },
+            { roll: "232K1A0531", name: "Suresh", course: "EEE" },
+            { roll: "232K1A0532", name: "Divya", course: "CSE" },
+            { roll: "232K1A0533", name: "Rohit", course: "MECHANICAL" },
+            { roll: "232K1A0534", name: "Akshara", course: "CSE ML" },
+            { roll: "232K1A0535", name: "Mahesh", course: "CIVIL" },
+            { roll: "232K1A0536", name: "Gayatri", course: "EEE" },
+            { roll: "232K1A0537", name: "Tarun", course: "CSE" },
+            { roll: "232K1A0538", name: "Shreya", course: "CSE ML" },
+            { roll: "232K1A0539", name: "Karthik", course: "MECHANICAL" },
+            { roll: "232K1A0540", name: "Navya", course: "CIVIL" }
+        ];
+
+        // Add Attendance & Date
+        students.forEach(s => {
+            s.status = Math.random() > 0.3 ? "Present" : "Absent";
+            s.date = "2026-02-11";
+        });
+
+        function displayStudents() {
+            let tbody = document.querySelector("#attendanceTable tbody");
+            tbody.innerHTML = "";
+            students.forEach((s, index) => {
+                let row = `
+        <tr>
+        <td>${s.roll}</td>
+        <td>${s.name}</td>
+        <td>${s.course}</td>
+        <td class="${s.status == 'Present' ? 'present' : 'absent'}">${s.status}</td>
+        <td>${s.date}</td>
+        <td><button class="edit-btn" onclick="editStudent(${index})">Edit</button></td>
+        <td><button class="delete-btn" onclick="deleteStudent(${index})">Delete</button></td>
+    
+        </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function searchStudent() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#attendanceTable tbody tr");
+            rows.forEach(row => {
+                let name = row.cells[1].innerText.toLowerCase();
+                row.style.display = name.includes(input) ? "" : "none";
+            });
+        }
+
+        function addStudent() {
+            let roll = prompt("Enter Roll Number:");
+            let name = prompt("Enter Student Name:");
+            let course = prompt("Enter Course:");
+            let status = prompt("Attendance (Present/Absent):");
+            let date = prompt("Date (YYYY-MM-DD):");
+
+            if (roll && name) {
+                students.push({ roll, name, course, status, date });
+                displayStudents();
+            }
+        }
+
+        function editStudent(index) {
+            students[index].status =
+                students[index].status == "Present" ? "Absent" : "Present";
+            displayStudents();
+        }
+
+        function deleteStudent(index) {
+            if (confirm("Delete this student?")) {
+                students.splice(index, 1);
+                displayStudents();
+            }
+        }
+
+        function viewMarks(name) {
+            alert("Viewing Marks of " + name);
+        }
+
+        function generateReport() {
+            let total = students.length;
+            let present = students.filter(s => s.status == "Present").length;
+            let absent = total - present;
+            alert("Total Students: " + total +
+                "\nPresent: " + present +
+                "\nAbsent: " + absent);
+        }
+
+        displayStudents();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bheema Institute - Course Materials Portal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f6ff;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(to right, #003366, #0066cc);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* SEARCH SECTION */
+        .search-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        select,
+        button {
+            padding: 8px;
+            margin: 5px;
+            width: 200px;
+        }
+
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #004d99;
+        }
+
+        /* MATERIAL CARDS */
+        .material-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+
+        .material-card h3 {
+            margin: 0;
+        }
+
+        .material-card a {
+            display: block;
+            margin: 5px 0;
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .material-card a:hover {
+            text-decoration: underline;
+        }
+
+        .no-result {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>BHEEMA INSTITUTE OF TECHNOLOGY AND SCIENCE</h1>
+        <h3>Student Course Materials Portal</h3>
+    </div>
+
+    <div class="container">
+
+        <div class="search-section">
+
+            <select id="branch">
+                <option value="">Select Branch</option>
+                <option value="CSE">CSE</option>
+                <option value="EEE">EEE</option>
+                <option value="MECH">MECHANICAL</option>
+                <option value="CIVIL">CIVIL</option>
+            </select>
+
+            <select id="course">
+                <option value="">Select Course</option>
+                <option value="CN">Computer Networks</option>
+                <option value="DBMS">DBMS</option>
+                <option value="ML">Machine Learning</option>
+                <option value="OS">Operating Systems</option>
+                <option value="SE">Software Engineering</option>
+                <option value="EM">Electrical Machines</option>
+                <option value="FM">Fluid Mechanics</option>
+                <option value="SM">Strength of Materials</option>
+            </select>
+
+            <button onclick="searchMaterials()">Search Materials</button>
+            <p><a href="assignment sudmition.html">assignment <portal></portal></a></p>
+
+
+        </div>
+
+        <div id="results"></div>
+
+    </div>
+
+    <script>
+
+        const materials = {
+
+            "CSE": {
+                "Computer Networks": {
+                    pdf: "https://example.com/cn_notes.pdf",
+                    ppt: "https://example.com/cn_ppt.ppt",
+                    video: "https://youtube.com"
+                },
+                "DBMS": {
+                    pdf: "https://example.com/dbms_notes.pdf",
+                    ppt: "https://example.com/dbms_ppt.ppt",
+                    video: "https://youtube.com"
+                },
+                "Machine Learning": {
+                    pdf: "https://example.com/ml_notes.pdf",
+                    ppt: "https://example.com/ml_ppt.ppt",
+                    video: "https://youtube.com"
+                }
+            },
+
+            "EEE": {
+                "Electrical Machines": {
+                    pdf: "https://example.com/em_notes.pdf",
+                    ppt: "https://example.com/em_ppt.ppt",
+                    video: "https://youtube.com"
+                }
+            },
+
+            "MECH": {
+                "Fluid Mechanics": {
+                    pdf: "https://example.com/fm_notes.pdf",
+                    ppt: "https://example.com/fm_ppt.ppt",
+                    video: "https://youtube.com"
+                }
+            },
+
+            "CIVIL": {
+                "Strength of Materials": {
+                    pdf: "https://example.com/sm_notes.pdf",
+                    ppt: "https://example.com/sm_ppt.ppt",
+                    video: "https://youtube.com"
+                }
+            }
+
+        };
+
+        function searchMaterials() {
+
+            let branch = document.getElementById("branch").value;
+            let course = document.getElementById("course").options[document.getElementById("course").selectedIndex].text;
+            let resultDiv = document.getElementById("results");
+
+            resultDiv.innerHTML = "";
+
+            if (branch && materials[branch] && materials[branch][course]) {
+
+                let data = materials[branch][course];
+
+                resultDiv.innerHTML = `
+<div class="material-card">
+<h3>${course} - ${branch}</h3>
+<a href="${data.pdf}" target="_blank">📄 Download PDF Notes</a>
+<a href="${data.ppt}" target="_blank">📊 Download PPT</a>
+<a href="${data.video}" target="_blank">🎥 Watch Video Lecture</a>
+</div>
+`;
+
+            } else {
+                resultDiv.innerHTML = "<div class='no-result'>No Materials Found for Selected Branch & Course</div>";
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

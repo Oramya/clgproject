@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Module - Notifications & Announcements</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+}
+
+/* Sidebar */
+.sidebar{
+    width:220px;
+    height:100vh;
+    background:#2f4050;
+    position:fixed;
+    color:white;
+    padding-top:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    padding:12px 20px;
+    cursor:pointer;
+}
+
+.sidebar ul li:hover{
+    background:#1c2b36;
+}
+
+/* Main Content */
+.main{
+    margin-left:220px;
+    padding:20px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header h3{
+    margin:0;
+}
+
+.notification-btn{
+    background:#007bff;
+    color:white;
+    padding:8px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.section{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.section h4{
+    margin-top:0;
+    border-bottom:1px solid #ddd;
+    padding-bottom:10px;
+}
+
+.announcement, .notification{
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border-left:5px solid #007bff;
+    background:#f9f9f9;
+}
+
+.notification.unread{
+    border-left:5px solid red;
+}
+
+.date{
+    font-size:12px;
+    color:gray;
+}
+
+button.mark-read{
+    float:right;
+    background:green;
+    color:white;
+    border:none;
+    padding:4px 8px;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Student Panel</h2>
+    <ul>
+        <li>Dashboard</li>
+        <li>My Courses</li>
+        <li>Assignments</li>
+        <li>Announcements</li>
+        <li>Notifications</li>
+        <li>Profile</li>
+        <li>Logout</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h3>Welcome, Student</h3>
+        <button class="notification-btn" onclick="addNotification()">+ New Notification</button>
+    </div>
+
+    <div class="section">
+        <h4>📢 Announcements</h4>
+        <div id="announcementList"></div>
+    </div>
+
+    <div class="section">
+        <h4>🔔 Notifications</h4>
+        <div id="notificationList"></div>
+         <p><a href="exam shedule.html">examination</a></p>
+        
+    </div>
+
+</div>
+
+<script>
+
+// Sample Data
+let announcements = [
+    { text: "Mid Exam will start from March 10.", date: "Feb 12, 2026" },
+    { text: "Assignment 3 deadline extended to Feb 20.", date: "Feb 11, 2026" },
+    { text: "NPTEL Exam registration closes Feb 16.", date: "Feb 10, 2026" }
+];
+
+let notifications = [
+    { text: "Your Assignment 2 has been graded.", date: "Feb 13, 2026", read:false },
+    { text: "New study material uploaded in ML course.", date: "Feb 12, 2026", read:false },
+    { text: "Exam hall ticket available.", date: "Feb 11, 2026", read:true }
+];
+
+// Load Announcements
+function loadAnnouncements(){
+    let container = document.getElementById("announcementList");
+    container.innerHTML="";
+    announcements.forEach(a=>{
+        container.innerHTML += `
+            <div class="announcement">
+                <div>${a.text}</div>
+                <div class="date">${a.date}</div>
+            </div>
+        `;
+    });
+}
+
+// Load Notifications
+function loadNotifications(){
+    let container = document.getElementById("notificationList");
+    container.innerHTML="";
+    notifications.forEach((n,index)=>{
+        container.innerHTML += `
+            <div class="notification ${n.read ? '' : 'unread'}">
+                <div>${n.text}</div>
+                <div class="date">${n.date}
+                    ${n.read ? '' : `<button class="mark-read" onclick="markRead(${index})">Mark Read</button>`}
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Mark Notification as Read
+function markRead(index){
+    notifications[index].read = true;
+    loadNotifications();
+}
+
+// Add New Notification (Demo)
+function addNotification(){
+    notifications.unshift({
+        text:"New Announcement Added by Admin.",
+        date:new Date().toDateString(),
+        read:false
+    });
+    loadNotifications();
+}
+
+// Initialize
+loadAnnouncements();
+loadNotifications();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bheema Institute of Technology and Science - Assignment Portal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f6fa;
+        }
+
+        /* HEADER */
+        header {
+            background: #0b4f6c;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 95%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #0b4f6c;
+            color: white;
+        }
+
+        /* BUTTON */
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submitBtn {
+            background: #28a745;
+            color: white;
+        }
+
+        .submitBtn:hover {
+            background: #218838;
+        }
+
+        .status-pending {
+            color: red;
+            font-weight: bold;
+        }
+
+        .status-submitted {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-late {
+            color: orange;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>BHEEMA INSTITUTE OF TECHNOLOGY AND SCIENCE</h1>
+        <p>Assignment Submission & Deadline Portal - All Branches</p>
+    </header>
+
+    <div class="container">
+
+        <h3>Open Assignments</h3>
+        <p><a href="notifications.html">notification</a></p>
+
+        <table id="assignmentTable">
+            <thead>
+                <tr>
+                    <th>Branch</th>
+                    <th>Subject</th>
+                    <th>Assignment Title</th>
+                    <th>Deadline</th>
+                    <th>Upload File</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>Submitted Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>CSE</td>
+                    <td>Machine Learning</td>
+                    <td>ML Algorithms Report</td>
+                    <td>2026-02-20</td>
+                    <td><input type="file" id="file0"></td>
+                    <td><button class="submitBtn" onclick="submitAssignment(0)">Submit</button></td>
+                    <td class="status-pending" id="status0">Not Submitted</td>
+                    <td id="time0">-</td>
+                </tr>
+
+                <tr>
+                    <td>CSE</td>
+                    <td>Computer Networks</td>
+                    <td>Network Protocol Analysis</td>
+                    <td>2026-02-18</td>
+                    <td><input type="file" id="file1"></td>
+                    <td><button class="submitBtn" onclick="submitAssignment(1)">Submit</button></td>
+                    <td class="status-pending" id="status1">Not Submitted</td>
+                    <td id="time1">-</td>
+                </tr>
+
+                <tr>
+                    <td>EEE</td>
+                    <td>Power Systems</td>
+                    <td>Load Flow Study</td>
+                    <td>2026-02-22</td>
+                    <td><input type="file" id="file2"></td>
+                    <td><button class="submitBtn" onclick="submitAssignment(2)">Submit</button></td>
+                    <td class="status-pending" id="status2">Not Submitted</td>
+                    <td id="time2">-</td>
+                </tr>
+
+                <tr>
+                    <td>MECH</td>
+                    <td>Thermodynamics</td>
+                    <td>Heat Transfer Assignment</td>
+                    <td>2026-02-25</td>
+                    <td><input type="file" id="file3"></td>
+                    <td><button class="submitBtn" onclick="submitAssignment(3)">Submit</button></td>
+                    <td class="status-pending" id="status3">Not Submitted</td>
+                    <td id="time3">-</td>
+                </tr>
+
+                <tr>
+                    <td>CIVIL</td>
+                    <td>Structural Analysis</td>
+                    <td>Beam Design Report</td>
+                    <td>2026-02-21</td>
+                    <td><input type="file" id="file4"></td>
+                    <td><button class="submitBtn" onclick="submitAssignment(4)">Submit</button></td>
+                    <td class="status-pending" id="status4">Not Submitted</td>
+                    <td id="time4">-</td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <footer>
+        © 2026 Bheema Institute of Technology and Science | Student Academic Portal
+    </footer>
+
+    <script>
+        function submitAssignment(index) {
+
+            let fileInput = document.getElementById("file" + index);
+            let statusCell = document.getElementById("status" + index);
+            let timeCell = document.getElementById("time" + index);
+
+            if (fileInput.files.length === 0) {
+                alert("Please upload file before submitting!");
+                return;
+            }
+
+            let deadline = new Date(document.querySelectorAll("tbody tr")[index].children[3].innerText);
+            let now = new Date();
+
+            let formattedTime = now.toLocaleString();
+
+            if (now > deadline) {
+                statusCell.innerHTML = "Late Submission";
+                statusCell.className = "status-late";
+            } else {
+                statusCell.innerHTML = "Submitted";
+                statusCell.className = "status-submitted";
+            }
+
+            timeCell.innerHTML = formattedTime;
+
+            alert("Assignment Submitted Successfully!");
+        }
+    </script>
+
+</body>
+
+</html>

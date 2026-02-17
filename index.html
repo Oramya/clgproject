@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bheema Institute of Technology and Sciences - Login</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, pink, #6dd5ed);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            width: 360px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d6efd;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .msg {
+            margin-top: 10px;
+            text-align: center;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Student Login / Signup</h2>
+        <input type="text" id="username" placeholder="Student Name">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="signup()">Signup</button>
+        <button onclick="login()">Login</button>
+        <p><a href="style.css">style</a></p>
+        <div class="msg" id="msg"></div>
+    </div>
+
+    <script>
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+
+        function validPassword(p) {
+            return /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&]).{6,}$/.test(p);
+        }
+
+        function signup() {
+            const uname = username.value.trim();
+            const pass = password.value.trim();
+            const msg = document.getElementById("msg");
+
+            if (uname === "" || pass === "") {
+                msg.innerText = "All fields are required";
+                return;
+            }
+            if (!validPassword(pass)) {
+                msg.innerText = "Password must contain letters, numbers & special characters";
+                return;
+            }
+            if (students.find(s => s.name === uname)) {
+                msg.innerText = "Student already exists";
+                return;
+            }
+
+            students.push({ name: uname, password: pass });
+            localStorage.setItem("students", JSON.stringify(students));
+            msg.style.color = "green";
+            msg.innerText = "Signup successful! Now login";
+        }
+
+        function login() {
+            const uname = username.value.trim();
+            const pass = password.value.trim();
+            const msg = document.getElementById("msg");
+
+            const user = students.find(s => s.name === uname && s.password === pass);
+            if (user) {
+                sessionStorage.setItem("loggedUser", uname);
+                window.location.href = "dashboard.html";   // 🔥 redirect
+            } else {
+                msg.style.color = "red";
+                msg.innerText = "Invalid login details";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

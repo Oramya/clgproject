@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Placement Updates & Eligibility Portal</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#eef2f7;
+}
+
+/* Header */
+header{
+    background:#0d47a1;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Container */
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:8px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#0d47a1;
+}
+
+/* Inputs */
+input, select{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+/* Button */
+button{
+    background:#0d47a1;
+    color:white;
+    padding:8px 12px;
+    border:none;
+    cursor:pointer;
+    border-radius:4px;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+
+th{
+    background:#f5f5f5;
+}
+
+.open{
+    color:green;
+    font-weight:bold;
+}
+
+.closed{
+    color:red;
+    font-weight:bold;
+}
+
+.success{
+    color:green;
+    font-weight:bold;
+}
+
+.noteligible{
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎓 Placement Updates & Eligibility Portal</header>
+
+<div class="container">
+
+<!-- Placement Updates -->
+<div class="card">
+<h2>Placement Drives</h2>
+
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Role</th>
+<th>Package</th>
+<th>Branch</th>
+<th>Min CGPA</th>
+<th>Year</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="companyTable">
+</tbody>
+</table>
+
+</div>
+
+<!-- Student Eligibility -->
+<div class="card">
+<h2>Check Eligibility & Apply</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="roll" placeholder="Roll Number (232K1A05XX)">
+
+<select id="branch">
+<option value="">Select Branch</option>
+<option>CSE</option>
+<option>CSE-AIML</option>
+<option>CSE-DS</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+<option>CIVIL</option>
+</select>
+
+<select id="year">
+<option value="">Select Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
+</select>
+
+<input type="number" id="cgpa" placeholder="Enter CGPA">
+
+<select id="companySelect">
+<option value="">Select Company</option>
+</select>
+
+<button onclick="checkEligibility()">Check Eligibility</button>
+
+<p id="message"></p>
+
+</div>
+
+<!-- Applied Students -->
+<div class="card">
+<h2>Applied Students</h2>
+
+<table>
+<thead>
+<tr>
+<th>Application ID</th>
+<th>Name</th>
+<th>Roll</th>
+<th>Company</th>
+</tr>
+</thead>
+<tbody id="applyTable"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let companies = [
+{company:"TCS", role:"Software Developer", package:"4.5 LPA", branch:"CSE", cgpa:6.5, year:"4th Year", date:"10-03-2026", status:"Open"},
+{company:"Infosys", role:"System Engineer", package:"3.6 LPA", branch:"CSE-AIML", cgpa:7.0, year:"4th Year", date:"15-03-2026", status:"Open"},
+{company:"Wipro", role:"Graduate Trainee", package:"3.5 LPA", branch:"ECE", cgpa:6.0, year:"4th Year", date:"20-03-2026", status:"Closed"},
+{company:"Tech Mahindra", role:"Developer", package:"4.0 LPA", branch:"CSE-DS", cgpa:6.5, year:"3rd Year", date:"25-03-2026", status:"Open"}
+];
+
+let applicationCounter = 2001;
+let applications = [];
+
+function validateRoll(roll){
+    let pattern = /^232K1A05\d{2}$/;
+    return pattern.test(roll);
+}
+
+function loadCompanies(){
+
+let table = document.getElementById("companyTable");
+let select = document.getElementById("companySelect");
+
+companies.forEach(c=>{
+
+let statusClass = c.status=="Open" ? "open" : "closed";
+
+table.innerHTML += `
+<tr>
+<td>${c.company}</td>
+<td>${c.role}</td>
+<td>${c.package}</td>
+<td>${c.branch}</td>
+<td>${c.cgpa}</td>
+<td>${c.year}</td>
+<td>${c.date}</td>
+<td class="${statusClass}">${c.status}</td>
+</tr>
+`;
+
+select.innerHTML += `<option value="${c.company}">${c.company}</option>`;
+
+});
+}
+
+function checkEligibility(){
+
+let name = document.getElementById("name").value.trim();
+let roll = document.getElementById("roll").value.trim();
+let branch = document.getElementById("branch").value;
+let year = document.getElementById("year").value;
+let cgpa = parseFloat(document.getElementById("cgpa").value);
+let selectedCompany = document.getElementById("companySelect").value;
+
+if(name=="" || roll=="" || branch=="" || year=="" || isNaN(cgpa) || selectedCompany==""){
+alert("Please fill all details");
+return;
+}
+
+if(!validateRoll(roll)){
+alert("Invalid Roll Number Format (Use 232K1A05XX)");
+return;
+}
+
+let company = companies.find(c=>c.company==selectedCompany);
+
+if(company.status!="Open"){
+document.getElementById("message").innerHTML = 
+`<span class="noteligible">Drive Closed!</span>`;
+return;
+}
+
+if(branch==company.branch && year==company.year && cgpa>=company.cgpa){
+
+let appID = "APP" + applicationCounter++;
+
+applications.push({appID,name,roll,company:selectedCompany});
+
+document.getElementById("message").innerHTML =
+`<span class="success">Eligible! Applied Successfully. ID: ${appID}</span>`;
+
+displayApplications();
+
+}else{
+document.getElementById("message").innerHTML =
+`<span class="noteligible">Not Eligible for this company.</span>`;
+}
+
+}
+
+function displayApplications(){
+
+let table = document.getElementById("applyTable");
+table.innerHTML="";
+
+applications.forEach(a=>{
+table.innerHTML += `
+<tr>
+<td>${a.appID}</td>
+<td>${a.name}</td>
+<td>${a.roll}</td>
+<td>${a.company}</td>
+</tr>
+`;
+});
+
+}
+
+loadCompanies();
+
+</script>
+
+</body>
+</html>
